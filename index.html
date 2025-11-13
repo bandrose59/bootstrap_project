@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Page Business Site</title>
+    <!-- Load Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for Inter font and custom colors -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb; /* Light background for the whole page */
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e40af',
+                        'secondary-gray': '#e5e7eb',
+                        'accent-orange': '#f97316',
+                    }
+                }
+            }
+        }
+
+        // --- Navigation Logic ---
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.add('hidden');
+                page.classList.remove('flex'); // Ensure flex is removed when hidden
+            });
+
+            // Show the requested page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                targetPage.classList.add('flex'); // Use flex for centering/layout
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                // Update active link styling
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('bg-accent-orange', 'text-white');
+                    link.classList.add('text-primary-blue', 'hover:text-accent-orange');
+                });
+
+                const activeLink = document.querySelector(`.nav-link[data-page="${pageId}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('bg-accent-orange', 'text-white');
+                    activeLink.classList.remove('text-primary-blue', 'hover:text-accent-orange');
+                }
+            }
+        }
+
+        // Initial load: show the Home page
+        window.onload = function() {
+            navigateTo('home-page');
+        };
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo/Branding -->
+                <a href="#" onclick="event.preventDefault(); navigateTo('home-page');" class="text-3xl font-extrabold text-primary-blue tracking-tight">
+                    <span class="text-accent-orange">Pro</span>Solutions
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex space-x-4">
+                    <button onclick="navigateTo('home-page')" data-page="home-page"
+                        class="nav-link px-4 py-2 rounded-lg font-medium transition duration-150 ease-in-out text-primary-blue hover:text-accent-orange">
+                        Home
+                    </button>
+                    <button onclick="navigateTo('about-page')" data-page="about-page"
+                        class="nav-link px-4 py-2 rounded-lg font-medium transition duration-150 ease-in-out text-primary-blue hover:text-accent-orange">
+                        About Us
+                    </button>
+                    <button onclick="navigateTo('services-page')" data-page="services-page"
+                        class="nav-link px-4 py-2 rounded-lg font-medium transition duration-150 ease-in-out text-primary-blue hover:text-accent-orange">
+                        Services
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button (Hamburger) -->
+                <button id="menu-button" class="md:hidden p-2 rounded-lg text-primary-blue hover:bg-secondary-gray transition duration-150">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="navigateTo('home-page'); document.getElementById('mobile-menu').classList.add('hidden');" data-page="home-page"
+                    class="nav-link w-full text-left block px-3 py-2 rounded-md text-base font-medium text-primary-blue hover:bg-secondary-gray">
+                    Home
+                </button>
+                <button onclick="navigateTo('about-page'); document.getElementById('mobile-menu').classList.add('hidden');" data-page="about-page"
+                    class="nav-link w-full text-left block px-3 py-2 rounded-md text-base font-medium text-primary-blue hover:bg-secondary-gray">
+                    About Us
+                </button>
+                <button onclick="navigateTo('services-page'); document.getElementById('mobile-menu').classList.add('hidden');" data-page="services-page"
+                    class="nav-link w-full text-left block px-3 py-2 rounded-md text-base font-medium text-primary-blue hover:bg-secondary-gray">
+                    Services
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+        <!-- PAGE 1: HOME -->
+        <section id="home-page" class="page-section hidden min-h-[calc(100vh-80px)] items-center justify-center py-16 px-4 bg-gray-50">
+            <div class="max-w-7xl mx-auto text-center">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-primary-blue mb-4 leading-tight">
+                    Innovate. Build. <span class="text-accent-orange block md:inline">Succeed.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    We provide cutting-edge solutions for modern businesses. Let's transform your vision into reality.
+                </p>
+                <div class="space-x-4">
+                    <button onclick="navigateTo('services-page')" class="bg-accent-orange text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-orange-600 transition duration-300 transform hover:scale-105">
+                        View Our Services
+                    </button>
+                    <button onclick="navigateTo('about-page')" class="bg-white text-primary-blue border-2 border-primary-blue px-8 py-3 rounded-full font-semibold shadow-md hover:bg-primary-blue hover:text-white transition duration-300">
+                        Learn More
+                    </button>
+                </div>
+
+                <!-- Feature Grid Example on Home Page -->
+                <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                        <div class="text-4xl text-accent-orange mb-3">🛠️</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Advanced Tools</h3>
+                        <p class="text-gray-500">Utilizing the latest technology stacks to deliver superior results.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                        <div class="text-4xl text-accent-orange mb-3">🤝</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Dedicated Support</h3>
+                        <p class="text-gray-500">24/7 client support ensures your operations run smoothly.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                        <div class="text-4xl text-accent-orange mb-3">📈</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Scalable Growth</h3>
+                        <p class="text-gray-500">Solutions built to grow with your business and future demands.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: ABOUT US -->
+        <section id="about-page" class="page-section hidden min-h-[calc(100vh-80px)] items-center justify-center py-20 px-4">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="lg:order-2">
+                    <!-- Placeholder Image (Responsive) -->
+                    <img src="https://placehold.co/600x400/1e40af/ffffff?text=Our+Team" alt="Our dedicated team working"
+                         class="rounded-xl shadow-2xl w-full h-auto object-cover transform transition duration-500 hover:scale-[1.02]">
+                </div>
+                <div class="lg:order-1">
+                    <h2 class="text-base font-semibold text-accent-orange uppercase tracking-wider">
+                        Our Core Values
+                    </h2>
+                    <p class="mt-2 text-4xl font-extrabold text-gray-900 sm:text-5xl">
+                        A Passion for Excellence and Innovation
+                    </p>
+                    <p class="mt-4 text-lg text-gray-600">
+                        Founded in 2010, ProSolutions was built on the principle that technology should be a driver of growth, not a barrier. We are a collective of driven engineers, creative designers, and strategic thinkers committed to delivering measurable value to every client.
+                    </p>
+                    <ul class="mt-6 space-y-4 text-lg text-gray-700">
+                        <li class="flex items-center">
+                            <span class="text-primary-blue mr-2 text-2xl">✔</span> Unwavering Integrity
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-primary-blue mr-2 text-2xl">✔</span> Client-Centric Approach
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-primary-blue mr-2 text-2xl">✔</span> Continuous Learning & Improvement
+                        </li>
+                    </ul>
+                    <button onclick="navigateTo('services-page')" class="mt-8 bg-primary-blue text-white px-6 py-3 rounded-lg font-semibold shadow-md hover:bg-blue-800 transition duration-300">
+                        See What We Offer
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: SERVICES -->
+        <section id="services-page" class="page-section hidden min-h-[calc(100vh-80px)] items-center justify-center py-20 px-4 bg-gray-100">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="text-4xl font-extrabold text-primary-blue sm:text-5xl">
+                    Our Specialized Services
+                </h2>
+                <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                    We offer a comprehensive suite of solutions tailored to your business needs.
+                </p>
+
+                <div class="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+                    <!-- Service Card 1 -->
+                    <div class="p-8 bg-white rounded-xl shadow-2xl border-t-4 border-accent-orange text-left transform hover:translate-y-[-5px] transition duration-300">
+                        <div class="text-5xl text-accent-orange mb-4">🖥️</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Web Development</h3>
+                        <p class="text-gray-500">Building scalable, high-performance websites and web applications using modern frameworks like React and Angular.</p>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="p-8 bg-white rounded-xl shadow-2xl border-t-4 border-primary-blue text-left transform hover:translate-y-[-5px] transition duration-300">
+                        <div class="text-5xl text-primary-blue mb-4">☁️</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Cloud Infrastructure</h3>
+                        <p class="text-gray-500">Designing and managing robust cloud solutions (AWS, GCP, Azure) for maximum efficiency and security.</p>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="p-8 bg-white rounded-xl shadow-2xl border-t-4 border-green-500 text-left transform hover:translate-y-[-5px] transition duration-300">
+                        <div class="text-5xl text-green-500 mb-4">🛡️</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Cyber Security</h3>
+                        <p class="text-gray-500">Proactive threat detection, penetration testing, and compliance consulting to protect your assets.</p>
+                    </div>
+                </div>
+
+                <div class="mt-16">
+                    <button class="bg-accent-orange text-white px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:bg-orange-600 transition duration-300">
+                        Request a Free Consultation
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-auto">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0 text-center md:text-left">
+                <p class="text-xl font-bold">ProSolutions</p>
+                <p class="text-sm text-gray-400">Innovation for Tomorrow's Challenges.</p>
+            </div>
+            <div class="space-x-6 text-sm">
+                <a href="#" onclick="event.preventDefault(); navigateTo('about-page');" class="hover:text-accent-orange transition duration-150">Team</a>
+                <a href="#" class="hover:text-accent-orange transition duration-150">Privacy</a>
+                <a href="mailto:info@prosolutions.com" class="hover:text-accent-orange transition duration-150">Contact</a>
+            </div>
+            <p class="mt-4 md:mt-0 text-sm text-gray-400">© 2025 ProSolutions Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle mobile menu visibility
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
